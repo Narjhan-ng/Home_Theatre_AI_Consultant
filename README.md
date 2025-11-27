@@ -44,6 +44,8 @@ Comprehensive Response (streamed to frontend)
 - Docker & Docker Compose
 - OpenAI API key
 
+**Note**: The DataPizza AI framework is installed via pip and is not included in this repository. See installation instructions below.
+
 ### 1. Start Infrastructure
 
 ```bash
@@ -64,7 +66,10 @@ cd backend/
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-# Install dependencies
+# Install DataPizza AI framework
+pip install datapizza-ai
+
+# Install other dependencies
 pip install -r requirements.txt
 
 # Create .env file
@@ -308,9 +313,14 @@ See `docs/phases/` for detailed phase-by-phase implementation guides:
 
 ### Backend won't start
 
-1. Check DataPizza AI is installed:
+1. Install DataPizza AI framework:
    ```bash
-   cd datapizza-ai-main/datapizza-ai-core
+   # Option 1: Install from PyPI (recommended)
+   pip install datapizza-ai
+
+   # Option 2: Install from source
+   git clone https://github.com/datapizza-labs/datapizza-ai.git
+   cd datapizza-ai/datapizza-ai-core
    pip install -e .
    ```
 
